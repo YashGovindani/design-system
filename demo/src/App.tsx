@@ -127,9 +127,9 @@ export default function App() {
 
   return (
     <div className={dark ? "dark" : ""}>
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="flex h-screen flex-col bg-background text-foreground">
         {/* Header */}
-        <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
+        <header className="shrink-0 border-b bg-background/80 backdrop-blur-sm">
           <div className="flex h-14 items-center gap-4 px-4 lg:px-6">
             {/* Mobile menu button */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -167,14 +167,14 @@ export default function App() {
           </div>
         </header>
 
-        <div className="flex">
+        <div className="flex flex-1 overflow-hidden">
           {/* Desktop Sidebar */}
-          <aside className="hidden lg:block w-60 shrink-0 border-r bg-background sticky top-14 h-[calc(100vh-3.5rem)]">
+          <aside className="hidden lg:block w-60 shrink-0 border-r bg-background overflow-y-auto">
             <Sidebar currentPage={currentPage} onNavigate={navigate} />
           </aside>
 
           {/* Main Content */}
-          <main className="flex-1 min-w-0 p-6 lg:p-8">
+          <main className="flex-1 min-w-0 overflow-y-auto p-6 lg:p-8">
             <div className="mx-auto max-w-6xl">{content}</div>
           </main>
         </div>
