@@ -26,6 +26,9 @@ import {
   CreditCard,
   Activity,
   ArrowUpRight,
+  Mail,
+  Loader2,
+  ChevronRight,
 } from "lucide-react";
 import { Bar, BarChart, XAxis, YAxis } from "recharts";
 
@@ -78,7 +81,7 @@ const chartData = [
 const chartConfig = {
   revenue: {
     label: "Revenue",
-    color: "var(--chart-1)",
+    color: "var(--primary)",
   },
 } satisfies ChartConfig;
 
@@ -191,7 +194,65 @@ export function DashboardOverview() {
         </Card>
       </div>
 
-      {/* Row 3 — Form + Notifications */}
+      {/* Row 3 — Buttons */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Buttons</CardTitle>
+          <CardDescription>
+            All button variants and sizes using the current theme.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* Variants */}
+          <div className="space-y-2">
+            <Label className="text-xs text-muted-foreground">Variants</Label>
+            <div className="flex flex-wrap gap-2">
+              <Button>Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Button variant="link">Link</Button>
+            </div>
+          </div>
+
+          {/* Sizes */}
+          <div className="space-y-2">
+            <Label className="text-xs text-muted-foreground">Sizes</Label>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button size="xs">Extra Small</Button>
+              <Button size="sm">Small</Button>
+              <Button size="default">Default</Button>
+              <Button size="lg">Large</Button>
+            </div>
+          </div>
+
+          {/* With icons */}
+          <div className="space-y-2">
+            <Label className="text-xs text-muted-foreground">With Icons</Label>
+            <div className="flex flex-wrap gap-2">
+              <Button>
+                <Mail className="size-4" data-icon="inline-start" />
+                Login with Email
+              </Button>
+              <Button variant="outline">
+                Next
+                <ChevronRight className="size-4" data-icon="inline-end" />
+              </Button>
+              <Button disabled>
+                <Loader2 className="size-4 animate-spin" data-icon="inline-start" />
+                Please wait
+              </Button>
+              <Button variant="secondary">
+                <Mail className="size-4" data-icon="inline-start" />
+                Secondary
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Row 4 — Form + Notifications */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Create Account Form */}
         <Card>

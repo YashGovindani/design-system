@@ -4,6 +4,26 @@ export { cn } from "./lib/utils"
 // Hooks
 export { useIsMobile } from "./hooks/use-mobile"
 
+// Theme
+export { ThemeProvider, useTheme } from "./themes/theme-provider"
+export { applyTheme } from "./themes/apply-theme"
+export {
+  BASE_COLORS,
+  PRIMARY_COLORS,
+  RADIUS_OPTIONS,
+  DEFAULT_THEME,
+} from "./themes/theme-data"
+export type {
+  ThemeConfig,
+  ThemeMode,
+  ThemeCSSVariables,
+  BaseColorName,
+  PrimaryColorName,
+  RadiusValue,
+  BaseColor,
+  PrimaryColor,
+} from "./themes/theme-data"
+
 // Components
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./components/ui/accordion"
 export { Alert, AlertTitle, AlertDescription, AlertAction } from "./components/ui/alert"

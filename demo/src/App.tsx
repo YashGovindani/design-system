@@ -1,15 +1,16 @@
 import { useState, useEffect, type ComponentType } from "react";
-import { Moon, Sun, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@ds/components/ui/button";
-import { Separator } from "@ds/components/ui/separator";
 import {
   Sheet,
   SheetTrigger,
   SheetContent,
   SheetTitle,
 } from "@ds/components/ui/sheet";
+import { useTheme } from "@ds/themes/theme-provider";
 
 import { Sidebar, type PageId } from "./components/Sidebar";
+import { ThemeCustomizer } from "./components/ThemeCustomizer";
 import { DashboardOverview } from "./components/DashboardOverview";
 import { ComponentPage } from "./components/ComponentPage";
 
@@ -85,7 +86,7 @@ function getInitialPage(): PageId {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(false);
+  const { config } = useTheme();
   const [currentPage, setCurrentPage] = useState<PageId>(getInitialPage);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -126,46 +127,35 @@ export default function App() {
   }
 
   return (
-    <div className={dark ? "dark" : ""}>
-      <div className="flex h-screen flex-col bg-background text-foreground">
-        {/* Header */}
-        <header className="shrink-0 border-b bg-background/80 backdrop-blur-sm">
-          <div className="flex h-14 items-center gap-4 px-4 lg:px-6">
-            {/* Mobile menu button */}
-            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon-sm" className="lg:hidden">
-                  <Menu className="size-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-72 p-0" showCloseButton={false}>
-                <SheetTitle className="sr-only">Navigation</SheetTitle>
-                <Sidebar currentPage={currentPage} onNavigate={navigate} />
-              </SheetContent>
-            </Sheet>
+    <div className="flex h-screen flex-col bg-background text-foreground">
+      {/* Header */}
+      <header className="shrink-0 border-b bg-background/80 backdrop-blur-sm">
+        <div className="flex h-14 items-center gap-4 px-4 lg:px-6">
+          {/* Mobile menu button */}
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon-sm" className="lg:hidden">
+                <Menu className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72 p-0" showCloseButton={false}>
+              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              <Sidebar currentPage={currentPage} onNavigate={navigate} />
+            </SheetContent>
+          </Sheet>
 
-            <div className="flex-1">
-              <h1 className="text-base font-semibold tracking-tight">
-                Design System
-              </h1>
-              <p className="hidden text-xs text-muted-foreground sm:block">
-                Zinc base / Indigo theme / Lucide icons
-              </p>
-            </div>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setDark(!dark)}
-            >
-              {dark ? (
-                <Sun className="size-4" />
-              ) : (
-                <Moon className="size-4" />
-              )}
-            </Button>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-base font-semibold tracking-tight">
+              Design System
+            </h1>
+            <p className="hidden text-xs text-muted-foreground sm:block capitalize truncate">
+              {config.baseColor} / {config.primaryColor} / {config.radius}rem
+            </p>
           </div>
-        </header>
+
+          <ThemeCustomizer />
+        </div>
+      </header>
 
         <div className="flex flex-1 overflow-hidden">
           {/* Desktop Sidebar */}
@@ -178,7 +168,6 @@ export default function App() {
             <div className="mx-auto max-w-6xl">{content}</div>
           </main>
         </div>
-      </div>
     </div>
   );
 }
